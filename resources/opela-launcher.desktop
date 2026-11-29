@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lanceur
+Comment=Rechercher et lancer des applications
+Exec=opela-launcher
+Categories=Utility;
+OnlyShowIn=Opela;
+NoDisplay=true
