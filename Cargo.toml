@@ -1,0 +1,18 @@
+[package]
+name = "opela-launcher"
+description = "Lanceur d'applications d'Opela (squelette)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+opela.workspace = true
+slint = { workspace = true, features = [
+    "std", "compat-1-2", "backend-winit", "backend-winit-wayland", "renderer-software", "software-renderer-systemfonts",
+] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[build-dependencies]
+slint-build.workspace = true

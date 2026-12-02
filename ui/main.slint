@@ -1,0 +1,63 @@
+import { AppFrame, EmptyState, Theme } from "@opela";
+
+export { Theme }
+
+// Fenêtre ordinaire pour l'instant. Échap la ferme.
+export component MainWindow inherits Window {
+    callback quit-requested();
+
+    title: "Lanceur";
+    preferred-width: 560px;
+    preferred-height: 420px;
+    min-width: 360px;
+    min-height: 240px;
+    background: Theme.background;
+
+    AppFrame {
+        quit-on-escape: true;
+        quit-requested => { root.quit-requested(); }
+
+    Rectangle {
+        x: Theme.spacing * 2;
+        y: Theme.spacing * 2;
+        width: root.width - Theme.spacing * 4;
+        height: 44px;
+        border-radius: Theme.radius;
+        background: Theme.sidebar;
+        border-width: 1px;
+        border-color: search.has-focus ? Theme.accent : Theme.border;
+
+        search := TextInput {
+            x: Theme.spacing;
+            width: parent.width - 2 * Theme.spacing;
+            height: parent.height;
+            color: Theme.text;
+            selection-background-color: Theme.accent;
+            font-family: Theme.font-family;
+            font-size: Theme.font-size-body;
+            vertical-alignment: center;
+            single-line: true;
+            init => { self.focus(); }
+        }
+
+        Text {
+            x: Theme.spacing;
+            height: parent.height;
+            visible: search.text == "";
+            text: "Rechercher une application…";
+            color: Theme.text-muted;
+            font-family: Theme.font-family;
+            font-size: Theme.font-size-body;
+            vertical-alignment: center;
+        }
+    }
+
+    EmptyState {
+        x: Theme.spacing * 2;
+        y: (root.height - self.height) / 2 + 22px;
+        width: root.width - Theme.spacing * 4;
+        title: "Aucun résultat";
+        description: "L'indexation des applications n'est pas encore implémentée.";
+    }
+    }
+}
